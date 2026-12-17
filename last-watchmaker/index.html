@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040912">
+  <title>The Last Watchmaker · Lahore</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="shop.webp" as="image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <main>
+    <div id="stage">
+      <canvas width="1536" height="1024" role="img" aria-label="A brass pocket watch at a watchmaker’s bench. Winding it sets the rain, the steam from the chai and the street outside in motion."></canvas>
+      <button id="crown" aria-label="Wind the watch" aria-describedby="hint"></button>
+    </div>
+    <header>
+      <p>Lahore &middot; 1997</p>
+      <h1>The Last Watchmaker</h1>
+    </header>
+    <button id="sound" aria-label="Sound" aria-pressed="true" title="Mute sound">
+      <span></span><span></span><span></span><span></span><span></span>
+    </button>
+    <button id="hint">Hold the crown to wind</button>
+    <span id="status" role="status"></span>
+  </main>
+</body>
+</html>

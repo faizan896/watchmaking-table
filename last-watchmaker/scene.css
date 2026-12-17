@@ -1,0 +1,163 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #040912;
+  color: #ffedc6;
+  user-select: none;
+  -webkit-user-select: none;
+}
+main {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+#stage {
+  position: absolute;
+  height: clamp(100%, 66.67vw, 121%);
+  aspect-ratio: 3 / 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent);
+}
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#010612de, #01061180 13%, transparent 26% 76%, #03050a66 88%, #02050bf5),
+    radial-gradient(ellipse, transparent 48%, #01040c66);
+}
+header {
+  position: absolute;
+  z-index: 1;
+  top: 4.5%;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 8px #08070a, 0 1px 20px #020710;
+  pointer-events: none;
+  transition: opacity 1.2s;
+}
+h1 {
+  font: 600 clamp(29px, min(6.5vh, 8.7vw), 86px)/1 "Cormorant Garamond", Georgia, serif;
+  margin: 0;
+  letter-spacing: -.035em;
+}
+p, #hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+p {
+  margin: 0 0 1.1vh;
+  font: 600 clamp(10px, 1.32vh, 16px) Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .35em;
+  color: #ffcf80;
+}
+p::before, p::after, #hint::before, #hint::after {
+  content: "";
+  width: min(6vw, 62px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #f5bd6c);
+}
+p::after, #hint::after { transform: rotate(180deg); }
+button {
+  position: absolute;
+  border: none;
+  color: inherit;
+  background: transparent;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 2;
+}
+button:focus-visible { outline: 2px solid #ffd373; outline-offset: 4px; }
+#crown {
+  width: 8%;
+  height: 9%;
+  min-width: 48px;
+  min-height: 46px;
+  border-radius: 50%;
+  left: 49.94%;
+  top: 28.42%;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+}
+#crown:active { cursor: grabbing; }
+#crown::before {
+  content: "";
+  position: absolute;
+  bottom: 98%;
+  left: 50%;
+  width: clamp(8px, 1.2vh, 16px);
+  aspect-ratio: 1;
+  border: solid #ffe9a8;
+  border-width: 0 2px 2px 0;
+  box-shadow: 2px 2px 2px #24100880;
+  transform: translateX(-50%) rotate(45deg);
+  animation: hover 2.6s ease-in-out infinite;
+}
+@keyframes hover { 50% { transform: translate(-50%, 55%) rotate(45deg); } }
+#crown:is(:hover, :focus-visible) {
+  background: radial-gradient(ellipse, #ffe18855, transparent 70%);
+}
+#hint {
+  bottom: 3%;
+  left: 50%;
+  min-height: 46px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: italic clamp(18px, 2.7vh, 30px) Georgia, serif;
+  text-shadow: 0 2px 5px black;
+  transition: opacity .5s;
+}
+#hint:hover { color: white; }
+#sound:not([hidden]) {
+  top: max(16px, 3.5vh);
+  right: max(16px, 2.5vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  width: 44px;
+  height: 44px;
+  background: #040c1977;
+  border: 1px solid #eccd9166;
+  border-radius: 50%;
+}
+#sound:hover { border-color: #ffe3a1; }
+#sound span { width: 2px; height: 6px; background: currentColor; }
+#sound span:nth-child(even) { height: 13px; }
+#sound span:nth-child(3) { height: 20px; }
+#sound[aria-pressed="false"] span { height: 3px; }
+#status { position: absolute; clip-path: inset(50%); }
+.running header, .running #crown::before, .running #hint:not(:focus-visible) { opacity: 0; }
+.running #hint:not(:focus-visible) { pointer-events: none; }
+@media (max-aspect-ratio: 4/5) {
+  #stage { height: min(89%, 144vw); top: 52%; }
+  canvas { mask-image: linear-gradient(transparent, black 17% 87%, transparent); }
+  header { top: 10%; }
+  #hint { bottom: 7%; }
+  #sound { top: 12px; right: 12px; }
+}
+@media (min-aspect-ratio: 5/3) {
+  header { top: 2.8%; }
+  #hint { bottom: 1%; }
+}
+@media (max-height: 500px) {
+  #crown::before { display: none; }
+  #sound { top: 8px; right: 8px; }
+  #hint { bottom: 0; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #crown::before { animation: none; }
+}
